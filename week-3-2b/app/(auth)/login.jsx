@@ -3,6 +3,21 @@ import React, { useState } from 'react'
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import {auth} from '../../firebase'
 import { router } from 'expo-router';
+import { AntDesign } from "@expo/vector-icons";
+
+// GOOGLE SIGN-IN
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+  const handleGoogleLogin = async () => {
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const result = await signInWithPopup(auth, provider);
+    router.replace('/');
+  } catch (error) {
+    console.log(error);
+    setError('Error logging in with Google');
+  }
+};
 
 const login = () => {
     const [email, setEmail] = useState("")
@@ -41,6 +56,7 @@ const login = () => {
             }
         }
     }
+  
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Log In</Text>
@@ -65,6 +81,13 @@ const login = () => {
             <TouchableOpacity style={styles.btn} onPress={handleLogin}>
                 <Text style={styles.btnText}>{loading ? "Logging in..." : "Login"}</Text>
             </TouchableOpacity>
+            {/* GOOGLE BUTTON */}
+             <TouchableOpacity style={styles.googleBtn} onPress={handleGoogleLogin}>
+               <View style={styles.googleContent}>
+                 <AntDesign name="google" size={22} color="#DB4437" style={{ marginRight: 8 }} />
+                 <Text style={styles.googleText}>Continue with Google</Text>
+                </View>
+              </TouchableOpacity>
             <TouchableOpacity onPress={() =>router.push("/register")}>
                 <Text style={styles.link}>Don't have an account? Sign Up</Text>
             </TouchableOpacity>
@@ -93,4 +116,23 @@ const styles = StyleSheet.create({
     btnText: { color: "white", textAlign: "center", fontWeight: "600" },
     link: { marginTop: 10, textAlign: "center", color: "#007AFF" },
     error: { color: "red", marginTop: 10, textAlign: "center" },
+     googleBtn: {
+    backgroundColor: "#fff",
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    borderWidth: 1,
+    borderColor: "#ddd",
+  },
+  googleContent: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  googleText: {
+    color: "#000",
+    fontSize: 16,
+    fontWeight: "500",
+  },
 })

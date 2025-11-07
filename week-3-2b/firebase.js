@@ -1,21 +1,19 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import {getAuth} from "firebase/auth";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { initializeApp, getApps, getApp } from "firebase/app";
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
-// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCfQJbl3LnWmW6uccBEEAF9wu7epj95JBQ",
-  authDomain: "task-manager---2b.firebaseapp.com",
-  projectId: "task-manager---2b",
-  storageBucket: "task-manager---2b.firebasestorage.app",
-  messagingSenderId: "944589264157",
-  appId: "1:944589264157:web:cad7e60b5ced771c963df4"
+  apiKey: "AIzaSyAkoeR3JGKYpN7sPH9HHsD6ft5GNt6qVHo",
+  authDomain: "shpetim-panduri.firebaseapp.com",
+  projectId: "shpetim-panduri",
+  storageBucket: "shpetim-panduri.appspot.com",
+  messagingSenderId: "277916001225",
+  appId: "1:277916001225:web:59fa96d1f61e9103ffbe18",
+  measurementId: "G-VZPSCVFZRT"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app)
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0];    //(avoids "already exists" error)
+
+export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
 
 export default app;
